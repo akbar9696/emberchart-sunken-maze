@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberchart — Chart the Sunken Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <svg id="brand-flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.6 7 13 4 12 2z" fill="#ffb340"/><path d="M12 21a3 3 0 0 1-3-3c0-2 2-3 3-5 1 2 3 3 3 5a3 3 0 0 1-3 3z" fill="#ff7847"/></svg>
+      <div>
+        <h1 id="game-title">EMBERCHART</h1>
+        <p id="game-tagline">Chart the sunken maze. Find the golden gate.</p>
+      </div>
+    </div>
+    <div id="level-pill">Level 1 · First Sketch</div>
+    <div id="top-actions">
+      <button id="btn-sound" class="top-btn" type="button">Sound: On</button>
+      <button id="btn-restart" class="top-btn" type="button">Restart</button>
+      <button id="btn-menu" class="top-btn" type="button">Levels</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="880" height="640"></canvas>
+      <div id="objective">Reach the <b>golden gate</b> — your map fills in as you walk.</div>
+      <div id="toast" hidden></div>
+      <div id="overlay" hidden></div>
+    </section>
+
+    <aside id="hud">
+      <section class="hud-card" id="run-card">
+        <h2>YOUR RUN</h2>
+        <div id="run-grid">
+          <div class="run-stat"><span class="run-label">TIME</span><span class="run-value" id="hud-time">0:00.0</span></div>
+          <div class="run-stat"><span class="run-label">STEPS</span><span class="run-value" id="hud-steps">0</span></div>
+          <div class="run-stat"><span class="run-label">COINS</span><span class="run-value" id="hud-coins">0/0</span></div>
+          <div class="run-stat"><span class="run-label">KEYS</span><span class="run-value" id="hud-keys">0</span></div>
+        </div>
+        <div id="par-line">Par 0:45 · 60 steps</div>
+      </section>
+
+      <section class="hud-card" id="map-card">
+        <h2>YOUR MAP <span id="map-percent">0% charted</span></h2>
+        <canvas id="minimap" width="264" height="168"></canvas>
+        <p class="hud-note">The map only knows where your lantern has been.</p>
+      </section>
+
+      <section class="hud-card" id="tools-card">
+        <h2>TOOLS</h2>
+        <button class="tool-btn" id="tool-compass" type="button">
+          <span class="tool-name">Compass</span><span class="tool-desc">Shows the true route for 4s</span>
+          <span class="tool-key">C</span><span class="tool-charges" id="charges-compass">x3</span>
+        </button>
+        <button class="tool-btn" id="tool-hammer" type="button">
+          <span class="tool-name">Stone Hammer</span><span class="tool-desc">Break one wall beside you</span>
+          <span class="tool-key">H</span><span class="tool-charges" id="charges-hammer">x1</span>
+        </button>
+        <button class="tool-btn" id="tool-flare" type="button">
+          <span class="tool-name">Lantern Flare</span><span class="tool-desc">Blaze bright, chart far rooms</span>
+          <span class="tool-key">F</span><span class="tool-charges" id="charges-flare">x2</span>
+        </button>
+      </section>
+
+      <section class="hud-card" id="legend-card">
+        <h2>LEGEND</h2>
+        <ul id="legend-list">
+          <li><span class="dot dot-exit"></span>Golden gate — the way out</li>
+          <li><span class="dot dot-key"></span>Key — opens a violet door</li>
+          <li><span class="dot dot-coin"></span>Coin — worth the detour?</li>
+          <li><span class="dot dot-sentry"></span>Sentry — touch costs +5s</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="controls-bar">
+    <span><b>WASD / Arrows</b> walk</span>
+    <span><b>Click</b> a charted room to walk there</span>
+    <span><b>C</b> compass</span><span><b>H</b> hammer</span><span><b>F</b> flare</span>
+    <span><b>R</b> restart</span>
+    <span class="controls-note">Wrong turns cost time and steps — the clock is the score.</span>
+  </footer>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
