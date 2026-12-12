@@ -1,0 +1,134 @@
+/* Emberchart layout: dark chart-room, amber lantern light, teal stone. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 30% -10%, #1b2650 0%, #0b1026 55%, #070b1c 100%);
+  color: #eef2ff;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 18px 8px; }
+
+#topbar { display: flex; align-items: center; gap: 18px; margin-bottom: 9px; }
+#brand { display: flex; align-items: center; gap: 12px; }
+#brand-flame { width: 44px; height: 44px; filter: drop-shadow(0 0 10px rgba(255, 160, 60, .65)); }
+#game-title { font-size: 30px; letter-spacing: 4px; color: #ffd98a; line-height: 1; }
+#game-tagline { font-size: 14px; color: #a9b8e8; margin-top: 3px; }
+#level-pill {
+  margin-left: auto; background: #16204a; border: 1px solid #35509e; color: #cfe0ff;
+  padding: 8px 16px; border-radius: 999px; font-size: 16px; font-weight: 700;
+}
+#top-actions { display: flex; gap: 8px; }
+.top-btn {
+  background: #1c2a5e; color: #dbe6ff; border: 1px solid #3a57ad; border-radius: 10px;
+  padding: 8px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.top-btn:hover { background: #27397a; }
+
+#layout { display: flex; gap: 16px; align-items: flex-start; }
+#board-wrap { position: relative; flex: 0 0 auto; }
+#board {
+  display: block; width: 804px; height: 585px; border-radius: 16px;
+  border: 2px solid #2c4486; box-shadow: 0 18px 50px rgba(0, 0, 0, .55), inset 0 0 0 1px #101a3d;
+  background: #0a0f24; cursor: pointer;
+}
+#objective {
+  position: absolute; left: 14px; top: 12px; background: rgba(9, 13, 34, .82);
+  border: 1px solid #3a57ad; border-radius: 10px; padding: 7px 12px;
+  font-size: 15px; color: #dbe6ff; pointer-events: none;
+}
+#objective b { color: #ffd98a; }
+#toast {
+  position: absolute; left: 14px; bottom: 14px;
+  background: rgba(20, 14, 4, .92); border: 1px solid #ffb340; color: #ffe3ae;
+  border-radius: 12px; padding: 10px 18px; font-size: 17px; font-weight: 700;
+  pointer-events: none; white-space: nowrap;
+}
+
+#hud { flex: 1 1 auto; display: flex; flex-direction: column; gap: 9px; min-width: 300px; }
+.hud-card {
+  background: linear-gradient(180deg, #141e47, #101838);
+  border: 1px solid #2c4486; border-radius: 14px; padding: 10px 14px;
+}
+.hud-card h2 { font-size: 14px; letter-spacing: 2.5px; color: #8fb0ff; margin-bottom: 7px; }
+#map-percent { float: right; color: #ffd98a; letter-spacing: 0; }
+#run-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+.run-stat { display: flex; flex-direction: column; }
+.run-label { font-size: 12px; letter-spacing: 2px; color: #8fb0ff; }
+.run-value { font-size: 26px; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; line-height: 1.15; }
+#hud-time { color: #ffd98a; }
+#par-line { margin-top: 8px; font-size: 14px; color: #a9b8e8; }
+#minimap { display: block; width: 100%; height: 112px; border-radius: 10px; background: #0a0f24; border: 1px solid #24366e; }
+.hud-note { font-size: 12.5px; color: #8fa3d9; margin-top: 5px; }
+
+.tool-btn {
+  display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "name key charges" "desc key charges";
+  width: 100%; text-align: left; gap: 0 10px; align-items: center;
+  background: #1a2760; border: 1px solid #35509e; border-radius: 11px;
+  padding: 7px 12px; margin-bottom: 6px; color: #eef2ff; cursor: pointer; font-family: inherit;
+}
+.tool-btn:last-child { margin-bottom: 0; }
+.tool-btn:hover:not(:disabled) { background: #233478; }
+.tool-btn:disabled { opacity: .42; cursor: default; }
+.tool-btn.armed { border-color: #ffb340; background: #3a2c10; }
+.tool-name { grid-area: name; font-size: 16px; font-weight: 800; }
+.tool-desc { grid-area: desc; font-size: 13px; color: #a9b8e8; }
+.tool-key {
+  grid-area: key; background: #0b1026; border: 1px solid #4a68c4; border-bottom-width: 3px;
+  border-radius: 6px; padding: 2px 8px; font-weight: 800; font-size: 13px;
+}
+.tool-charges { grid-area: charges; font-size: 20px; font-weight: 800; color: #ffd98a; }
+
+#legend-list { list-style: none; font-size: 14px; color: #dbe6ff; }
+#legend-list li { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
+.dot { width: 15px; height: 15px; border-radius: 50%; flex: 0 0 auto; }
+.dot-exit { background: #ffd23e; box-shadow: 0 0 10px #ffd23e; }
+.dot-key { background: #3ee6e0; box-shadow: 0 0 8px #3ee6e0; }
+.dot-coin { background: #ffb340; }
+.dot-sentry { background: #ff5470; box-shadow: 0 0 8px #ff5470; }
+
+#controls-bar {
+  display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 9px;
+  font-size: 14px; color: #a9b8e8;
+}
+#controls-bar b { color: #eef2ff; }
+.controls-note { margin-left: auto; color: #ffd98a; font-weight: 700; }
+
+/* Menu and win overlays sit over the board. */
+#overlay {
+  position: absolute; inset: 0; border-radius: 16px; z-index: 5;
+  background: rgba(6, 9, 26, .78); display: flex; align-items: center; justify-content: center;
+}
+#overlay[hidden] { display: none; }
+.panel {
+  width: 660px; max-height: 610px; overflow: hidden; text-align: center;
+  background: linear-gradient(180deg, #18245a, #101838);
+  border: 2px solid #ffb340; border-radius: 20px; padding: 26px 34px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .6);
+}
+.panel h2 { font-size: 40px; letter-spacing: 3px; color: #ffd98a; }
+.panel .panel-sub { font-size: 17px; color: #c6d4ff; margin: 8px 0 16px; line-height: 1.45; }
+#level-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.level-card {
+  background: #1a2760; border: 1px solid #35509e; border-radius: 12px; color: #eef2ff;
+  padding: 12px 8px; cursor: pointer; font-family: inherit;
+}
+.level-card:hover:not(:disabled) { background: #27397a; border-color: #ffb340; }
+.level-card:disabled { opacity: .4; cursor: default; }
+.level-card .lv-num { font-size: 22px; font-weight: 800; color: #ffd98a; display: block; }
+.level-card .lv-name { font-size: 13px; font-weight: 700; display: block; margin-top: 2px; }
+.level-card .lv-meta { font-size: 12px; color: #8fa3d9; display: block; margin-top: 3px; }
+.big-btn {
+  background: linear-gradient(180deg, #ffb340, #ff8a3d); color: #2a1602; border: none;
+  border-radius: 12px; padding: 13px 34px; font-size: 19px; font-weight: 800;
+  cursor: pointer; font-family: inherit; margin: 6px 4px 0;
+}
+.big-btn:hover { filter: brightness(1.08); }
+.ghost-btn {
+  background: transparent; color: #cfe0ff; border: 1px solid #4a68c4; border-radius: 12px;
+  padding: 12px 24px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; margin: 6px 4px 0;
+}
+.win-stars { font-size: 52px; letter-spacing: 10px; color: #ffd23e; text-shadow: 0 0 22px rgba(255, 210, 62, .8); }
+.win-stars .star-off { color: #33477f; text-shadow: none; }
+.win-stats { display: flex; justify-content: center; gap: 34px; margin: 14px 0 6px; }
+.win-stat .run-value { font-size: 34px; }
+</style>
