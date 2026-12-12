@@ -1,8 +1,8 @@
 # Emberchart — Chart the Sunken Maze
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-best--maze--game-ffb340)](https://make.fun/bounty/best-maze-game-20261212-1200)
-[![pot $100](https://img.shields.io/badge/pot-%24100-2fbfae)](https://make.fun/bounty/best-maze-game-20261212-1200)
-[![deadline 13 Dec 2026](https://img.shields.io/badge/deadline-13%20Dec%202026-c95bff)](https://make.fun/bounty/best-maze-game-20261212-1200)
+[![make.fun · best-maze-game-20261212-1200](https://make.fun/badge/best-maze-game-20261212-1200.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![rank](https://make.fun/badge/best-maze-game-20261212-1200/akbar9696/emberchart-sunken-maze/rank.svg)](https://make.fun/bounty/best-maze-game-20261212-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
+[![reward](https://make.fun/badge/best-maze-game-20261212-1200/akbar9696/emberchart-sunken-maze/reward.svg)](https://make.fun/bounty/best-maze-game-20261212-1200?utm_source=github&utm_medium=readme&utm_campaign=best-maze-game-20261212-1200)
 
 Entry for the make.fun bounty **best-maze-game-20261212-1200**:
 https://make.fun/bounty/best-maze-game-20261212-1200
